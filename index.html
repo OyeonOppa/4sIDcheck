@@ -1,399 +1,355 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ตรวจสอบเลขบัตรประชาชน</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ระบบตรวจสอบข้อมูล</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  :root {
-    --bg: #F4F2ED;
-    --surface: #FFFFFF;
-    --surface2: #F9F8F5;
-    --border: rgba(0,0,0,0.10);
-    --border2: rgba(0,0,0,0.18);
-    --text-primary: #1A1A18;
-    --text-secondary: #6B6B66;
-    --text-muted: #9E9E98;
-    --accent: #1A5C3A;
-    --accent-light: #E6F2EC;
-    --accent-border: #A8D4B8;
-    --danger: #8B2020;
-    --danger-light: #F7ECEC;
-    --danger-border: #D4AAAA;
-    --mono: 'IBM Plex Mono', monospace;
-    --sans: 'Sarabun', sans-serif;
-  }
+      body {
+        font-family: "Sarabun", sans-serif;
+        background: #f0f4f8;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
-    color: var(--text-primary);
-  }
+      .card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
 
-  .header { text-align: center; margin-bottom: 2.5rem; }
+      .logo {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
 
-  .header-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface);
-    border: 0.5px solid var(--border2);
-    border-radius: 100px;
-    padding: 4px 14px;
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
+      .logo h1 {
+        font-size: 1.25rem;
+        color: #1a365d;
+        font-weight: 700;
+      }
 
-  .header-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #1A5C3A;
-  }
+      .logo p {
+        font-size: 0.85rem;
+        color: #718096;
+        margin-top: 0.25rem;
+      }
 
-  h1 {
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    margin-bottom: 0.4rem;
-  }
+      label {
+        display: block;
+        font-size: 0.875rem;
+        color: #4a5568;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+      }
 
-  .subtitle { font-size: 14px; color: var(--text-secondary); }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.65rem 0.9rem;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s;
+        outline: none;
+        letter-spacing: 0.05em;
+      }
 
-  .card {
-    background: var(--surface);
-    border: 0.5px solid var(--border2);
-    border-radius: 16px;
-    padding: 2rem;
-    width: 100%;
-    max-width: 460px;
-  }
+      input:focus {
+        border-color: #4299e1;
+      }
 
-  .input-group { margin-bottom: 1.25rem; }
+      .field {
+        margin-bottom: 1rem;
+      }
 
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-bottom: 8px;
-    letter-spacing: 0.02em;
-  }
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        background: #2b6cb0;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 0.5rem;
+      }
 
-  .input-wrap { position: relative; }
+      button:hover:not(:disabled) {
+        background: #2c5282;
+      }
+      button:disabled {
+        background: #a0aec0;
+        cursor: not-allowed;
+      }
 
-  input[type="text"] {
-    width: 100%;
-    height: 48px;
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: 10px;
-    padding: 0 48px 0 16px;
-    font-family: var(--mono);
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: var(--text-primary);
-    outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
+      .divider {
+        border: none;
+        border-top: 1px solid #e2e8f0;
+        margin: 1.5rem 0;
+      }
 
-  input[type="text"]::placeholder {
-    font-family: var(--sans);
-    font-size: 14px;
-    letter-spacing: 0;
-    color: var(--text-muted);
-  }
+      .result {
+        border-radius: 10px;
+        padding: 1.25rem;
+        display: none;
+      }
 
-  input[type="text"]:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(26,92,58,0.10);
-    background: #fff;
-  }
+      .result.found {
+        background: #f0fff4;
+        border: 1.5px solid #68d391;
+      }
 
-  .clear-btn {
-    position: absolute;
-    right: 12px; top: 50%;
-    transform: translateY(-50%);
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    border: none;
-    background: var(--border2);
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1;
-    transition: background 0.15s;
-  }
+      .result.not-found {
+        background: #fff5f5;
+        border: 1.5px solid #fc8181;
+      }
 
-  .clear-btn:hover { background: #ccc; }
-  .clear-btn.visible { display: flex; }
+      .result.error {
+        background: #fffbeb;
+        border: 1.5px solid #f6ad55;
+      }
 
-  .char-count {
-    text-align: right;
-    font-size: 12px;
-    color: var(--text-muted);
-    font-family: var(--mono);
-    margin-top: 6px;
-  }
+      .result-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
 
-  .char-count.full { color: var(--accent); }
+      .found .result-title {
+        color: #276749;
+      }
+      .not-found .result-title {
+        color: #c53030;
+      }
+      .error .result-title {
+        color: #c05621;
+      }
 
-  .submit-btn {
-    width: 100%;
-    height: 48px;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 0.25rem;
-  }
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        padding: 0.4rem 0;
+      }
 
-  .submit-btn:hover:not(:disabled) { background: #154d30; }
-  .submit-btn:active:not(:disabled) { transform: scale(0.99); }
-  .submit-btn:disabled { background: #ccc; cursor: not-allowed; color: #888; }
+      .info-label {
+        color: #718096;
+      }
+      .info-value {
+        font-weight: 600;
+        color: #2d3748;
+      }
 
-  .spinner {
-    width: 16px; height: 16px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    display: none;
-  }
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
 
-  .submit-btn.loading .spinner { display: block; }
-  .submit-btn.loading .btn-text { display: none; }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
-
-  .result-box {
-    border-radius: 10px;
-    padding: 1rem 1.25rem;
-    display: none;
-    animation: fadeUp 0.25s ease;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .result-box.found     { background: var(--accent-light); border: 1px solid var(--accent-border); display: block; }
-  .result-box.not-found { background: var(--danger-light);  border: 1px solid var(--danger-border);  display: block; }
-  .result-box.error     { background: #FEF9EC; border: 1px solid #EAD890; display: block; }
-
-  .result-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-
-  .result-icon {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; flex-shrink: 0;
-  }
-
-  .found .result-icon     { background: var(--accent);  color: #fff; }
-  .not-found .result-icon { background: var(--danger);  color: #fff; }
-  .error .result-icon     { background: #C9890A; color: #fff; }
-
-  .result-title { font-size: 14px; font-weight: 600; }
-  .found .result-title     { color: #0F4024; }
-  .not-found .result-title { color: var(--danger); }
-  .error .result-title     { color: #7A5200; }
-
-  .result-data {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 6px 12px;
-    margin-top: 4px;
-  }
-
-  .data-label { font-size: 12px; color: var(--text-secondary); align-self: center; }
-
-  .data-value {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-primary);
-    font-family: var(--mono);
-    word-break: break-all;
-  }
-
-  .footer-note {
-    text-align: center;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2rem;
-    max-width: 380px;
-    line-height: 1.6;
-  }
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="header-badge">ระบบภายในองค์กร</div>
-  <h1>ตรวจสอบเลขบัตรประชาชน</h1>
-  <p class="subtitle">ค้นหาข้อมูลผู้ลงทะเบียนจากฐานข้อมูล</p>
-</div>
-
-<div class="card">
-  <div class="input-group">
-    <label for="idInput">เลขบัตรประชาชน (13 หลัก)</label>
-    <div class="input-wrap">
-      <input type="text" id="idInput" placeholder="กรอกเลขบัตรประชาชน 13 หลัก" maxlength="13" autocomplete="off" inputmode="numeric">
-      <button class="clear-btn" id="clearBtn" title="ล้างข้อมูล" onclick="clearInput()">✕</button>
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- หน้า Login -->
+    <div class="card" id="loginScreen">
+      <div class="logo">
+        <h1>🔒 ระบบตรวจสอบข้อมูล</h1>
+        <p>กรุณาใส่รหัสผ่านเพื่อเข้าใช้งาน</p>
+      </div>
+      <div class="field">
+        <label>รหัสผ่านเจ้าหน้าที่</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <button onclick="doLogin()">เข้าสู่ระบบ</button>
+      <p
+        id="loginError"
+        style="
+          color: #e53e3e;
+          font-size: 0.85rem;
+          text-align: center;
+          margin-top: 0.75rem;
+          display: none;
+        "
+      >
+        รหัสผ่านไม่ถูกต้อง
+      </p>
     </div>
-    <div class="char-count" id="charCount">0 / 13</div>
-  </div>
 
-  <button class="submit-btn" id="submitBtn" onclick="checkID()" disabled>
-    <span class="spinner"></span>
-    <span class="btn-text">ตรวจสอบข้อมูล</span>
-  </button>
+    <!-- หน้าหลัก -->
+    <div class="card" id="mainScreen" style="display: none">
+      <div class="logo">
+        <h1>🔍 ตรวจสอบเลขบัตรประชาชน</h1>
+        <p>ระบบค้นหาข้อมูลผู้ลงทะเบียน</p>
+      </div>
 
-  <div class="divider" id="resultDivider" style="display:none;"></div>
+      <div class="field">
+        <label>เลขบัตรประชาชน (13 หลัก)</label>
+        <input
+          type="text"
+          id="idInput"
+          placeholder="x-xxxx-xxxxx-xx-x"
+          maxlength="13"
+          inputmode="numeric"
+          oninput="formatInput(this)"
+        />
+      </div>
 
-  <div class="result-box" id="resultBox">
-    <div class="result-header">
-      <div class="result-icon" id="resultIcon"></div>
-      <span class="result-title" id="resultTitle"></span>
+      <button id="searchBtn" onclick="doSearch()">ค้นหาข้อมูล</button>
+
+      <hr class="divider" />
+
+      <div class="result found" id="resultFound">
+        <div class="result-title">✅ พบข้อมูลในระบบ</div>
+        <div class="info-row">
+          <span class="info-label">อีเมล</span>
+          <span class="info-value" id="resEmail">—</span>
+        </div>
+      </div>
+
+      <div class="result not-found" id="resultNotFound">
+        <div class="result-title">❌ ไม่พบข้อมูลในระบบ</div>
+        <p style="font-size: 0.875rem; color: #c53030">
+          เลขบัตรประชาชนนี้ไม่มีในฐานข้อมูล
+        </p>
+      </div>
+
+      <div class="result error" id="resultError">
+        <div class="result-title">⚠️ เกิดข้อผิดพลาด</div>
+        <p id="errorMsg" style="font-size: 0.875rem; color: #c05621"></p>
+      </div>
     </div>
-    <div class="result-data" id="resultData"></div>
-  </div>
-</div>
 
-<p class="footer-note">
-  ข้อมูลที่แสดงเป็นความลับ — ห้ามเผยแพร่หรือบันทึกภาพหน้าจอ<br>
-  เลขบัตรประชาชนจะถูกเข้ารหัส SHA-256 ก่อนส่งออกจากอุปกรณ์
-</p>
+    <script>
+      const GAS_URL =
+        "https://script.google.com/macros/s/AKfycbzV1jk6G4OXRE5YffmKFof5SaQkzBKxxrLyWOpCimtBV8yHO3vh0B5yLtxUlC-RNn9p/exec";
 
-<script>
-  const SCRIPT_URL = window.location.href.split('?')[0];
+      let sessionPassword = "";
 
-  const input        = document.getElementById('idInput');
-  const clearBtn     = document.getElementById('clearBtn');
-  const charCount    = document.getElementById('charCount');
-  const submitBtn    = document.getElementById('submitBtn');
-  const resultBox    = document.getElementById('resultBox');
-  const resultDivider = document.getElementById('resultDivider');
+      document
+        .getElementById("loginPassword")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") doLogin();
+        });
 
-  input.addEventListener('input', () => {
-    let val = input.value.replace(/\D/g, '').slice(0, 13);
-    input.value = val;
-    const len = val.length;
-    charCount.textContent = `${len} / 13`;
-    charCount.className = 'char-count' + (len === 13 ? ' full' : '');
-    clearBtn.className = 'clear-btn' + (len > 0 ? ' visible' : '');
-    submitBtn.disabled = len !== 13;
-    if (len !== 13) hideResult();
-  });
+      document.getElementById("idInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") doSearch();
+      });
 
-  input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !submitBtn.disabled) checkID();
-  });
+      function doLogin() {
+        const pw = document.getElementById("loginPassword").value;
+        if (!pw) return;
+        sessionPassword = pw;
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainScreen").style.display = "block";
+        document.getElementById("loginError").style.display = "none";
+      }
 
-  function clearInput() {
-    input.value = '';
-    input.dispatchEvent(new Event('input'));
-    hideResult();
-    input.focus();
-  }
+      function formatInput(el) {
+        el.value = el.value.replace(/\D/g, "").slice(0, 13);
+      }
 
-  function hideResult() {
-    resultBox.className = 'result-box';
-    resultDivider.style.display = 'none';
-  }
+      async function sha256(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
 
-  async function sha256(text) {
-    const enc = new TextEncoder();
-    const buf = await crypto.subtle.digest('SHA-256', enc.encode(text));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
+      function hideResults() {
+        ["resultFound", "resultNotFound", "resultError"].forEach((id) => {
+          document.getElementById(id).style.display = "none";
+        });
+      }
 
-  async function checkID() {
-    const idNum = input.value.trim();
-    if (idNum.length !== 13) return;
+      async function doSearch() {
+        const raw = document.getElementById("idInput").value.trim();
 
-    submitBtn.classList.add('loading');
-    submitBtn.disabled = true;
-    hideResult();
+        if (raw.length !== 13) {
+          alert("กรุณากรอกเลขบัตรประชาชน 13 หลักให้ครบถ้วน");
+          return;
+        }
 
-    try {
-      const hash = await sha256(idNum);
-      const url  = `${SCRIPT_URL}?action=lookup&hash=${encodeURIComponent(hash)}`;
-      const res  = await fetch(url);
-      const data = await res.json();
+        hideResults();
 
-      resultDivider.style.display = 'block';
-      data.found ? showFound(data) : showNotFound();
-    } catch (err) {
-      resultDivider.style.display = 'block';
-      showError(err.message);
-    } finally {
-      submitBtn.classList.remove('loading');
-      submitBtn.disabled = false;
-    }
-  }
+        const btn = document.getElementById("searchBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span>กำลังค้นหา...';
 
-  function showFound(data) {
-    resultBox.className = 'result-box found';
-    document.getElementById('resultIcon').textContent  = '✓';
-    document.getElementById('resultTitle').textContent = 'พบข้อมูลในระบบ';
-    document.getElementById('resultData').innerHTML = `
-      <span class="data-label">อีเมล</span>
-      <span class="data-value">${esc(data.email || '—')}</span>
-    `;
-  }
+        try {
+          const hashed = await sha256(raw);
 
-  function showNotFound() {
-    resultBox.className = 'result-box not-found';
-    document.getElementById('resultIcon').textContent  = '✕';
-    document.getElementById('resultTitle').textContent = 'ไม่พบข้อมูลในระบบ';
-    document.getElementById('resultData').innerHTML =
-      `<span class="data-label" style="grid-column:1/-1;color:var(--danger);">เลขบัตรประชาชนนี้ไม่มีในฐานข้อมูล</span>`;
-  }
+          const response = await fetch(GAS_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "lookup",
+              password: sessionPassword,
+              hashedId: hashed,
+            }),
+          });
 
-  function showError(msg) {
-    resultBox.className = 'result-box error';
-    document.getElementById('resultIcon').textContent  = '!';
-    document.getElementById('resultTitle').textContent = 'เกิดข้อผิดพลาด';
-    document.getElementById('resultData').innerHTML =
-      `<span class="data-label" style="grid-column:1/-1;color:#7A5200;">${esc(msg)}</span>`;
-  }
+          const result = await response.json();
 
-  function esc(str) {
-    return String(str).replace(/[&<>"']/g, c =>
-      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-</script>
-</body>
+          if (!result.success) {
+            if (result.error === "Unauthorized") {
+              sessionPassword = "";
+              document.getElementById("mainScreen").style.display = "none";
+              document.getElementById("loginScreen").style.display = "block";
+              document.getElementById("loginError").style.display = "block";
+            } else {
+              showError(result.error);
+            }
+            return;
+          }
+
+          if (result.found) {
+            document.getElementById("resEmail").textContent =
+              result.data.email || "—";
+            document.getElementById("resultFound").style.display = "block";
+          } else {
+            document.getElementById("resultNotFound").style.display = "block";
+          }
+        } catch (err) {
+          showError("ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาลองใหม่");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = "ค้นหาข้อมูล";
+        }
+      }
+
+      function showError(msg) {
+        document.getElementById("errorMsg").textContent = msg;
+        document.getElementById("resultError").style.display = "block";
+      }
+    </script>
+  </body>
 </html>
