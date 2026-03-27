@@ -40,10 +40,7 @@
     color: var(--text-primary);
   }
 
-  .header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
+  .header { text-align: center; margin-bottom: 2.5rem; }
 
   .header-badge {
     display: inline-flex;
@@ -76,10 +73,7 @@
     margin-bottom: 0.4rem;
   }
 
-  .subtitle {
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
+  .subtitle { font-size: 14px; color: var(--text-secondary); }
 
   .card {
     background: var(--surface);
@@ -90,9 +84,7 @@
     max-width: 460px;
   }
 
-  .input-group {
-    margin-bottom: 1.25rem;
-  }
+  .input-group { margin-bottom: 1.25rem; }
 
   label {
     display: block;
@@ -103,9 +95,7 @@
     letter-spacing: 0.02em;
   }
 
-  .input-wrap {
-    position: relative;
-  }
+  .input-wrap { position: relative; }
 
   input[type="text"] {
     width: 100%;
@@ -188,11 +178,7 @@
 
   .submit-btn:hover:not(:disabled) { background: #154d30; }
   .submit-btn:active:not(:disabled) { transform: scale(0.99); }
-  .submit-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-    color: #888;
-  }
+  .submit-btn:disabled { background: #ccc; cursor: not-allowed; color: #888; }
 
   .spinner {
     width: 16px; height: 16px;
@@ -208,11 +194,7 @@
 
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 1.5rem 0;
-  }
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
 
   .result-box {
     border-radius: 10px;
@@ -223,33 +205,14 @@
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
-  .result-box.found {
-    background: var(--accent-light);
-    border: 1px solid var(--accent-border);
-    display: block;
-  }
+  .result-box.found     { background: var(--accent-light); border: 1px solid var(--accent-border); display: block; }
+  .result-box.not-found { background: var(--danger-light);  border: 1px solid var(--danger-border);  display: block; }
+  .result-box.error     { background: #FEF9EC; border: 1px solid #EAD890; display: block; }
 
-  .result-box.not-found {
-    background: var(--danger-light);
-    border: 1px solid var(--danger-border);
-    display: block;
-  }
-
-  .result-box.error {
-    background: #FEF9EC;
-    border: 1px solid #EAD890;
-    display: block;
-  }
-
-  .result-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .result-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 
   .result-icon {
     width: 22px; height: 22px;
@@ -258,19 +221,14 @@
     font-size: 11px; font-weight: 600; flex-shrink: 0;
   }
 
-  .found .result-icon { background: var(--accent); color: #fff; }
-  .not-found .result-icon { background: var(--danger); color: #fff; }
-  .error .result-icon { background: #C9890A; color: #fff; }
+  .found .result-icon     { background: var(--accent);  color: #fff; }
+  .not-found .result-icon { background: var(--danger);  color: #fff; }
+  .error .result-icon     { background: #C9890A; color: #fff; }
 
-  .result-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-primary);
-  }
-
-  .found .result-title { color: #0F4024; }
+  .result-title { font-size: 14px; font-weight: 600; }
+  .found .result-title     { color: #0F4024; }
   .not-found .result-title { color: var(--danger); }
-  .error .result-title { color: #7A5200; }
+  .error .result-title     { color: #7A5200; }
 
   .result-data {
     display: grid;
@@ -279,11 +237,7 @@
     margin-top: 4px;
   }
 
-  .data-label {
-    font-size: 12px;
-    color: var(--text-secondary);
-    align-self: center;
-  }
+  .data-label { font-size: 12px; color: var(--text-secondary); align-self: center; }
 
   .data-value {
     font-size: 13px;
@@ -301,25 +255,6 @@
     max-width: 380px;
     line-height: 1.6;
   }
-
-  .config-warning {
-    background: #FEF9EC;
-    border: 1px solid #EAD890;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 12px;
-    color: #7A5200;
-    margin-bottom: 1.25rem;
-    line-height: 1.6;
-  }
-
-  .config-warning code {
-    background: rgba(0,0,0,0.07);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: var(--mono);
-    font-size: 11px;
-  }
 </style>
 </head>
 <body>
@@ -331,11 +266,6 @@
 </div>
 
 <div class="card">
-
-  <div class="config-warning" id="configWarn">
-    ยังไม่ได้ตั้งค่า URL ของ Apps Script — แก้ไขตัวแปร <code>GAS_URL</code> ในโค้ดก่อนใช้งาน
-  </div>
-
   <div class="input-group">
     <label for="idInput">เลขบัตรประชาชน (13 หลัก)</label>
     <div class="input-wrap">
@@ -359,7 +289,6 @@
     </div>
     <div class="result-data" id="resultData"></div>
   </div>
-
 </div>
 
 <p class="footer-note">
@@ -368,19 +297,14 @@
 </p>
 
 <script>
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzV1jk6G4OXRE5YffmKFof5SaQkzBKxxrLyWOpCimtBV8yHO3vh0B5yLtxUlC-RNn9p/exec';
+  const SCRIPT_URL = window.location.href.split('?')[0];
 
-  const input = document.getElementById('idInput');
-  const clearBtn = document.getElementById('clearBtn');
-  const charCount = document.getElementById('charCount');
-  const submitBtn = document.getElementById('submitBtn');
-  const resultBox = document.getElementById('resultBox');
+  const input        = document.getElementById('idInput');
+  const clearBtn     = document.getElementById('clearBtn');
+  const charCount    = document.getElementById('charCount');
+  const submitBtn    = document.getElementById('submitBtn');
+  const resultBox    = document.getElementById('resultBox');
   const resultDivider = document.getElementById('resultDivider');
-  const configWarn = document.getElementById('configWarn');
-
-  if (GAS_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
-    configWarn.style.display = 'none';
-  }
 
   input.addEventListener('input', () => {
     let val = input.value.replace(/\D/g, '').slice(0, 13);
@@ -393,7 +317,7 @@
     if (len !== 13) hideResult();
   });
 
-  input.addEventListener('keydown', (e) => {
+  input.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !submitBtn.disabled) checkID();
   });
 
@@ -425,17 +349,12 @@
 
     try {
       const hash = await sha256(idNum);
-      const url = `${GAS_URL}?hash=${encodeURIComponent(hash)}`;
-      const res = await fetch(url);
+      const url  = `${SCRIPT_URL}?action=lookup&hash=${encodeURIComponent(hash)}`;
+      const res  = await fetch(url);
       const data = await res.json();
 
       resultDivider.style.display = 'block';
-
-      if (data.found) {
-        showFound(data);
-      } else {
-        showNotFound();
-      }
+      data.found ? showFound(data) : showNotFound();
     } catch (err) {
       resultDivider.style.display = 'block';
       showError(err.message);
@@ -447,37 +366,33 @@
 
   function showFound(data) {
     resultBox.className = 'result-box found';
-    document.getElementById('resultIcon').textContent = '✓';
+    document.getElementById('resultIcon').textContent  = '✓';
     document.getElementById('resultTitle').textContent = 'พบข้อมูลในระบบ';
-    const dataDiv = document.getElementById('resultData');
-    dataDiv.innerHTML = `
+    document.getElementById('resultData').innerHTML = `
       <span class="data-label">อีเมล</span>
-      <span class="data-value">${escapeHtml(data.email || '—')}</span>
-      <span class="data-label">เบอร์โทร</span>
-      <span class="data-value">${escapeHtml(data.phone || '—')}</span>
+      <span class="data-value">${esc(data.email || '—')}</span>
     `;
   }
 
   function showNotFound() {
     resultBox.className = 'result-box not-found';
-    document.getElementById('resultIcon').textContent = '✕';
+    document.getElementById('resultIcon').textContent  = '✕';
     document.getElementById('resultTitle').textContent = 'ไม่พบข้อมูลในระบบ';
-    document.getElementById('resultData').innerHTML = `
-      <span class="data-label" style="grid-column:1/-1; color: var(--danger);">เลขบัตรประชาชนนี้ไม่มีในฐานข้อมูล</span>
-    `;
+    document.getElementById('resultData').innerHTML =
+      `<span class="data-label" style="grid-column:1/-1;color:var(--danger);">เลขบัตรประชาชนนี้ไม่มีในฐานข้อมูล</span>`;
   }
 
   function showError(msg) {
     resultBox.className = 'result-box error';
-    document.getElementById('resultIcon').textContent = '!';
+    document.getElementById('resultIcon').textContent  = '!';
     document.getElementById('resultTitle').textContent = 'เกิดข้อผิดพลาด';
-    document.getElementById('resultData').innerHTML = `
-      <span class="data-label" style="grid-column:1/-1; color:#7A5200;">${escapeHtml(msg)}</span>
-    `;
+    document.getElementById('resultData').innerHTML =
+      `<span class="data-label" style="grid-column:1/-1;color:#7A5200;">${esc(msg)}</span>`;
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, c =>
+      ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 </script>
 </body>
